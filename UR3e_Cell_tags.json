@@ -1,0 +1,165 @@
+{
+  "name": "UR3e",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "PP_Cmd_AutoEnable",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Cmd_AutoEnable",
+      "dataType": "Boolean"
+    },
+    {
+      "name": "PP_Cmd_FaultReset",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Cmd_FaultReset",
+      "dataType": "Boolean"
+    },
+    {
+      "name": "PP_Cmd_SystemReset",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Cmd_SystemReset",
+      "dataType": "Boolean"
+    },
+    {
+      "name": "PP_Sts_State",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Sts_State",
+      "dataType": "Int2",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Sts_FaultCode",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Sts_FaultCode",
+      "dataType": "Int2",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Sts_CycleId",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Sts_CycleId",
+      "dataType": "Int2",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Sts_PartCount",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Sts_PartCount",
+      "dataType": "Int2",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Sts_HbOk",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Sts_HbOk",
+      "dataType": "Boolean",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Sts_Synced",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Sts_Synced",
+      "dataType": "Boolean",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Sts_SysReady",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Sts_SysReady",
+      "dataType": "Boolean",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Sts_PlaceBlocked",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Sts_PlaceBlocked",
+      "dataType": "Boolean",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Rob_Ack",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Rob_Ack",
+      "dataType": "Int2",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Rob_State",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Rob_State",
+      "dataType": "Int2",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Rob_Done",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Rob_Done",
+      "dataType": "Int2",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Rob_AtPlace",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Rob_AtPlace",
+      "dataType": "Int2",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_Rob_Heartbeat",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_Rob_Heartbeat",
+      "dataType": "Int2",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_In_PartSensor",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_In_PartSensor",
+      "dataType": "Boolean",
+      "accessRights": "Read_Only"
+    },
+    {
+      "name": "PP_In_PlaceSensor",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Micro820]PP_In_PlaceSensor",
+      "dataType": "Boolean",
+      "accessRights": "Read_Only"
+    }
+  ]
+}
