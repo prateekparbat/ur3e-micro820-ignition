@@ -1,96 +1,113 @@
-# pickplace_modbus.script
-# UR3e side of the Micro820 Modbus handshake. DRAFT: not run on a robot.
-#
-# This file holds ONLY the handshake functions. The motion stays in the
-# PolyScope program tree so you teach the waypoints on the pendant.
-#
-# Register map (UR Modbus server, general purpose registers 128-255):
-#   128  CmdSeq    PLC -> Robot  new number = start one pick and place (0 is never used)
-#   129  Ack       Robot -> PLC  robot copies the cycle ID here when it accepts
-#   130  RobState  Robot -> PLC  0 not ready, 1 ready, 2 busy
-#   131  Done      Robot -> PLC  robot copies the cycle ID here when finished
-#   132  spare
-#   133  Heartbeat Robot -> PLC  counter, ticks every 0.5 s
-#
-# ---------------------------------------------------------------------------
-# PROGRAM TREE TO BUILD ON THE PENDANT
-# ---------------------------------------------------------------------------
-# BeforeStart
-#   Assignment   pp_new = False
-#   Script       (type: File, select this file)        <- loads the functions
-#   Script       (type: Line)  pp_init()
-#
-# Robot Program
-#   Thread
-#     Loop (always)
-#       Script (Line)  pp_heartbeat()
-#       Wait 0.5
-#   Loop (always)
-#     Script (Line)  pp_new = pp_check()
-#     If  pp_new == True
-#       Script (Line)  pp_begin()
-#       MoveJ Above_Pick          <- taught waypoints. Suppress ALL motion nodes
-#       MoveL Pick                   for the first handshake-only test.
-#       (gripper close)           <- placeholder, depends on your gripper
-#       MoveL Above_Pick
-#       MoveJ Above_Place
-#       MoveL Place
-#       (gripper open)            <- placeholder
-#       MoveL Above_Place
-#       Script (Line)  pp_finish()
-#     Wait 0.1
-#
-# If the pendant refuses def blocks from a file, paste each function body
-# into a Script node instead.
-# ---------------------------------------------------------------------------
+def pickplace_modbus():
+  # UR3e pick and place, driven by the Micro820 over Modbus TCP.
+  # Replaces the pendant tree "Pratik final default".
+  #
+  # Registers (UR numbering; the PLC address is one higher):
+  #   128 command / cycle ID   (PLC writes; 32000 = abort, return home)
+  #   129 ack                  (robot writes the cycle ID it accepted)
+  #   130 robot state          (0 not ready, 1 ready, 2 busy)
+  #   131 done                 (robot writes the finished cycle ID)
+  #   132 at place             (0 at cycle start, 1 just before PlacePoint)
+  #   133 heartbeat            (robot counts)
 
-global pp_seq_last = 0
-global pp_seq_cur = 0
-global pp_hb = 0
+  # ---------- SET THESE FROM THE PENDANT (Move tab > current pose) ----------
+  # Copy each pose from the waypoints Home1, AbovePick, PickPoint, AbovePlace,
+  # PlacePoint. These are placeholders only.
+  global Home1      = p[0.0, -0.3, 0.3, 0.0, 3.14, 0.0]
+  global AbovePick  = p[0.0, -0.3, 0.2, 0.0, 3.14, 0.0]
+  global PickPoint  = p[0.0, -0.3, 0.1, 0.0, 3.14, 0.0]
+  global AbovePlace = p[0.2, -0.3, 0.2, 0.0, 3.14, 0.0]
+  global PlacePoint = p[0.2, -0.3, 0.1, 0.0, 3.14, 0.0]
+  global ACC = 0.5     # m/s^2
+  global VEL = 0.1     # m/s  (about 10 percent; raise only after testing)
 
-# Run once in BeforeStart. Ignores any stale command left in register 128
-# and tells the PLC the last cycle ID, so the PLC can resynchronise.
-def pp_init():
-  global pp_seq_last = read_port_register(128)
-  global pp_seq_cur = pp_seq_last
-  global pp_hb = 0
-  write_port_register(129, pp_seq_last)
-  write_port_register(131, pp_seq_last)
-  write_port_register(133, 0)
-  write_port_register(130, 1)
-  textmsg("pp_init: last cmd seq = ", pp_seq_last)
-end
-
-# Call every 0.5 s from the Thread. Keeps ticking while the arm moves.
-def pp_heartbeat():
-  global pp_hb = pp_hb + 1
-  if pp_hb > 60000:
-    global pp_hb = 1
+  # ---------- gripper: replace the bodies with your gripper commands ----------
+  # The pendant used "Gripper Move55% (1)" and "Gripper Open (1)".
+  # With the Robotiq URCap, for example: rq_move_and_wait_norm(55) / rq_open_and_wait()
+  def grip_close():
+    # rq_move_and_wait_norm(55)
+    sleep(1.0)
   end
-  write_port_register(133, pp_hb)
-end
 
-# Returns True once for each new command from the PLC.
-def pp_check():
-  seq = read_port_register(128)
-  if (seq != pp_seq_last) and (seq != 0):
-    global pp_seq_cur = seq
-    global pp_seq_last = seq
-    textmsg("pp_check: new cmd seq = ", seq)
-    return True
+  def grip_open():
+    # rq_open_and_wait()
+    sleep(1.0)
   end
-  return False
-end
 
-# Call right before the motion block: acknowledge and report busy.
-def pp_begin():
-  write_port_register(129, pp_seq_cur)
-  write_port_register(130, 2)
-end
+  # ---------- helpers ----------
+  def aborted():
+    return read_port_register(128) == 32000
+  end
 
-# Call right after the motion block: report done, then ready.
-def pp_finish():
-  write_port_register(131, pp_seq_cur)
+  def go(target):
+    movel(target, a=ACC, v=VEL)
+  end
+
+  # ---------- heartbeat thread ----------
+  global hb = 0
+  thread heartbeat():
+    while True:
+      global hb = hb + 1
+      if hb > 30000:
+        global hb = 1
+      end
+      write_port_register(133, hb)
+      sleep(0.5)
+    end
+  end
+
+  # ---------- start up ----------
+  global last = read_port_register(128)
+  global seq = 0
   write_port_register(130, 1)
-  textmsg("pp_finish: done seq = ", pp_seq_cur)
+  write_port_register(132, 0)
+  run_hb = run heartbeat()
+
+  # ---------- main loop ----------
+  while True:
+    global seq = read_port_register(128)
+    if seq != 0 and seq != last and seq < 32000:
+      write_port_register(130, 2)
+      write_port_register(129, seq)
+      write_port_register(132, 0)
+
+      go(Home1)
+      if not aborted():
+        go(AbovePick)
+        sleep(1.0)
+      end
+      if not aborted():
+        go(PickPoint)
+        sleep(1.0)
+      end
+      grip_close()
+      if not aborted():
+        go(AbovePick)
+        sleep(1.0)
+      end
+      go(Home1)
+      if not aborted():
+        go(AbovePlace)
+        sleep(1.0)
+      end
+      if not aborted():
+        write_port_register(132, 1)
+        go(PlacePoint)
+        sleep(1.0)
+        # Gripper opens ONLY when the place move ran, so a fault keeps the cube held.
+        grip_open()
+      end
+      if not aborted():
+        go(AbovePlace)
+        sleep(1.0)
+      end
+      go(Home1)
+      sleep(1.0)
+
+      write_port_register(131, seq)
+      write_port_register(130, 1)
+      global last = seq
+    end
+    sleep(0.5)
+  end
 end
