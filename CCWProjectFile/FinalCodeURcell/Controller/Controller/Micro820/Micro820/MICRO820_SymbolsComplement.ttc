@@ -1,0 +1,22 @@
+[BEGIN FB INPUTS]
+I1=micro820.micro820.tmrpoll.in,0x1845,BOOL
+I2=micro820.micro820.tmrpoll.pt,0x1890,TIME
+I3=micro820.micro820.tmrhb.in,0x1845,BOOL
+I4=micro820.micro820.tmrhb.pt,0x1894,TIME
+I5=micro820.micro820.tmrack.in,0x1845,BOOL
+I6=micro820.micro820.tmrack.pt,0x189C,TIME
+I7=micro820.micro820.tmrdone.in,0x1845,BOOL
+I8=micro820.micro820.tmrdone.pt,0x19D4,TIME
+I9=micro820.micro820.msgwrite.in,0x45C,BOOL
+I10=micro820.micro820.msgwrite.cancel,0x45D,BOOL
+I11=micro820.micro820.msgwrite.localcfg,0xFFFFFFFF,MODBUS2LOCPARA
+I12=micro820.micro820.msgwrite.targetcfg,0xFFFFFFFF,MODBUS2TARPARA
+I13=micro820.micro820.msgwrite.localaddr,0xFFFFFFFF,MODBUSLOCADDR
+I14=micro820.micro820.msgwrite.__adi_localaddr,0xFFFFFFFF,UINT
+I15=micro820.micro820.msgread.in,0x454,BOOL
+I16=micro820.micro820.msgread.cancel,0x45D,BOOL
+I17=micro820.micro820.msgread.localcfg,0xFFFFFFFF,MODBUS2LOCPARA
+I18=micro820.micro820.msgread.targetcfg,0xFFFFFFFF,MODBUS2TARPARA
+I19=micro820.micro820.msgread.localaddr,0xFFFFFFFF,MODBUSLOCADDR
+I20=micro820.micro820.msgread.__adi_localaddr,0xFFFFFFFF,UINT
+[END]

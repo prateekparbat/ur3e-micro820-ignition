@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# CCW Solution File, CCW Software 23.0
+VisualStudioVersion = 14.0.23107.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{A6F45E2C-46AC-4E2B-9F75-4E058226B5AB}") = "Controller", "Controller\Controller.acfproj", "{EE3CF130-94FA-4911-9DCB-9DBC9EE909AC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Online|Any CPU = Online|Any CPU
+		Simulation|Any CPU = Simulation|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EE3CF130-94FA-4911-9DCB-9DBC9EE909AC}.Online|Any CPU.ActiveCfg = Online|Any CPU
+		{EE3CF130-94FA-4911-9DCB-9DBC9EE909AC}.Online|Any CPU.Build.0 = Online|Any CPU
+		{EE3CF130-94FA-4911-9DCB-9DBC9EE909AC}.Simulation|Any CPU.ActiveCfg = Simulation|Any CPU
+		{EE3CF130-94FA-4911-9DCB-9DBC9EE909AC}.Simulation|Any CPU.Build.0 = Simulation|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
